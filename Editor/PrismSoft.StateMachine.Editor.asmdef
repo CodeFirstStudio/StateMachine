@@ -1,0 +1,21 @@
+{
+    "name": "PrismSoft.StateMachine.Editor",
+    "rootNamespace": "PrismSoft.StateMachine.Editor",
+    "references": [
+        "PrismSoft.StateMachine"
+    ],
+    "includePlatforms": [
+        "Editor",
+        "macOSStandalone",
+        "Switch",
+        "WindowsStandalone64"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
