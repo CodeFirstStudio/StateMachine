@@ -31,6 +31,7 @@
     -unity-font-style: bold;
     font-size: 16px;
     padding: 5px;
+    background-color: rgba(0, 0, 0, 0.25);
 }
 
 .table-list {

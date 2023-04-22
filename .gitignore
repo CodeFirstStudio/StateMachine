@@ -476,4 +476,8 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+<<<<<<< HEAD
 .vscode
+=======
+.vscode/
+>>>>>>> @{-1}
