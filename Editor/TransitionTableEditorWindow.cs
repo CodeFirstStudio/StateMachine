@@ -9,7 +9,7 @@ namespace PrismSoft.StateMachine.Editor
     internal class TransitionTableEditorWindow : EditorWindow
     {
         private static TransitionTableEditorWindow _window;
-        private static readonly string _folderPath = "Assets/Samples/PrismSoft State Machine/1.0.2/Script Templates";
+        private static readonly string _folderPath = "Packages/com.prismsoft.unity3d-statemachine/Editor";
         private static readonly string _uxmlPath = $"{_folderPath}/TransitionTableEditorWindow.uxml";
         private static readonly string _ussPath = $"{_folderPath}/TransitionTableEditorWindow.uss";
         private bool _doRefresh;

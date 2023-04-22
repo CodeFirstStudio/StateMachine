@@ -10,13 +10,6 @@
   "licensesUrl": "https://example.com/licensing.html",
   "dependencies": {},
   "keywords": [],
-  "samples": [
-    {
-      "displayName": "Script Templates",
-      "description": "Contains the Action and Condition template scripts to rapidly create Scriptable Objects.",
-      "path": "Samples~/Templates"
-    }
-  ],
   "author": {
     "name": "Luis Teran",
     "email": "support@teran.tech",
