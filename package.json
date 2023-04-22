@@ -1,6 +1,6 @@
 {
   "name": "com.prismsoft.unity3d-statemachine",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "displayName": "PrismSoft State Machine",
   "description": "A custom state machine implementation using scriptable objects for reusability and extensability.",
   "unity": "2022.2",

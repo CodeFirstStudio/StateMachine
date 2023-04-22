@@ -9,8 +9,9 @@ namespace PrismSoft.StateMachine.Editor
     internal class TransitionTableEditorWindow : EditorWindow
     {
         private static TransitionTableEditorWindow _window;
-        private static readonly string _uxmlPath = "Assets/Scripts/StateMachine/Editor/TransitionTableEditorWindow.uxml";
-        private static readonly string _ussPath = "Assets/Scripts/StateMachine/Editor/TransitionTableEditorWindow.uss";
+        private static readonly string _folderPath = "Assets/Samples/PrismSoft State Machine/1.0.2/Script Templates";
+        private static readonly string _uxmlPath = $"{_folderPath}/TransitionTableEditorWindow.uxml";
+        private static readonly string _ussPath = $"{_folderPath}/TransitionTableEditorWindow.uss";
         private bool _doRefresh;
 
         private UnityEditor.Editor _transitionTableEditor;
@@ -46,7 +47,8 @@ namespace PrismSoft.StateMachine.Editor
             }
             else
             {
-                Debug.Log("Could not find assets.");
+                Debug.Log("Could not find UI Toolkit assets.");
+                Debug.Log($"Folder path: {_folderPath}");
             }
         }
 

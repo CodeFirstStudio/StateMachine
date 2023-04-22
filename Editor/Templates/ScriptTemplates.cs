@@ -8,7 +8,7 @@ namespace PrismSoft.StateMachine.Editor
 {
     internal class ScriptTemplates
     {
-        private static readonly string _path = "Assets/Samples/PrismSoft State Machine/1.0.0/Script Templates/";
+        private static readonly string _path = "Assets/Samples/PrismSoft State Machine/1.0.2/Script Templates";
 
         [MenuItem("Assets/Create/State Machines/Action Script", false, 0)]
         public static void CreateActionScript() =>
