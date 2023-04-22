@@ -1,17 +1,17 @@
-﻿#if UNITY_EDITOR
-
-using System;
+﻿using System;
 using System.Text;
 using UnityEngine;
 
 namespace PrismSoft.StateMachine.Debugging
 {
-	/// <summary>
-	/// Class specialized in debugging the state transitions, should only be used while in editor mode.
-	/// </summary>
-	[Serializable]
-	internal class StateMachineDebugger
-	{
+    /// <summary>
+    /// Class specialized in debugging the state transitions, should only be used while in editor mode.
+    /// </summary>
+    [Serializable]
+    internal class StateMachineDebugger
+    {
+#if UNITY_EDITOR
+
 		[SerializeField]
 		[Tooltip("Issues a debug log when a state transition is triggered")]
 		internal bool debugTransitions = false;
@@ -82,10 +82,14 @@ namespace PrismSoft.StateMachine.Debugging
 		internal void TransitionEvaluationEnd(bool passed, StateAction[] actions)
 		{
 			if (passed)
+			{
 				currentState = _targetState;
-
-			if (!debugTransitions || _logBuilder.Length == 0)
+			}
+			
+			if (!debugTransitions || _logBuilder.Length == 0)	
+			{
 				return;
+			}
 
 			if (passed)
 			{
@@ -99,7 +103,9 @@ namespace PrismSoft.StateMachine.Debugging
 		private void LogActions(StateAction[] actions)
 		{
 			if (!appendActionsInfo)
+			{
 				return;
+			}
 
 			_logBuilder.AppendLine();
 			_logBuilder.AppendLine("State Actions:");
@@ -117,6 +123,7 @@ namespace PrismSoft.StateMachine.Debugging
 
 			Debug.Log(_logBuilder.ToString());
 		}
-	}
-}
+
 #endif
+    }
+}

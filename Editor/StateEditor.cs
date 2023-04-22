@@ -75,19 +75,27 @@ namespace PrismSoft.StateMachine.Editor
                     GUI.Label(r, description);
                 }
                 else
+                {
                     EditorGUI.PropertyField(r, prop, GUIContent.none);
+                }
             };
 
             reorderableList.onChangedCallback += list => list.serializedProperty.serializedObject.ApplyModifiedProperties();
             reorderableList.drawElementBackgroundCallback += (Rect rect, int index, bool isActive, bool isFocused) =>
             {
                 if (isFocused)
+                {
                     EditorGUI.DrawRect(rect, ContentStyle.Focused);
+                }
 
                 if (index % 2 != 0)
+                {
                     EditorGUI.DrawRect(rect, ContentStyle.ZebraDark);
+                }
                 else
+                {
                     EditorGUI.DrawRect(rect, ContentStyle.ZebraLight);
+                }
             };
         }
     }

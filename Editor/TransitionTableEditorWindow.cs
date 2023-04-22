@@ -8,10 +8,11 @@ namespace PrismSoft.StateMachine.Editor
 {
     internal class TransitionTableEditorWindow : EditorWindow
     {
-        private static TransitionTableEditorWindow _window;
         private static readonly string _folderPath = "Packages/com.prismsoft.unity3d-statemachine/Editor";
         private static readonly string _uxmlPath = $"{_folderPath}/TransitionTableEditorWindow.uxml";
         private static readonly string _ussPath = $"{_folderPath}/TransitionTableEditorWindow.uss";
+        private static TransitionTableEditorWindow _window;
+
         private bool _doRefresh;
 
         private UnityEditor.Editor _transitionTableEditor;
@@ -66,7 +67,7 @@ namespace PrismSoft.StateMachine.Editor
         }
 
         /// <summary>
-        /// Update list every time we gain focus
+        /// Update list every time we gain focus.
         /// </summary>
         private void OnFocus()
         {
@@ -101,11 +102,7 @@ namespace PrismSoft.StateMachine.Editor
             var assets = FindAssets();
             if (assets?.Length > 0)
             {
-
                 ListView listView = rootVisualElement.Q<ListView>(className: "table-list");
-
-                listView.makeItem = null;
-                listView.bindItem = null;
 
                 listView.itemsSource = assets;
                 listView.fixedItemHeight = 16;
@@ -179,7 +176,6 @@ namespace PrismSoft.StateMachine.Editor
                 _transitionTableEditor.OnInspectorGUI();
             };
         }
-
 
         private TransitionTableSO[] FindAssets()
         {

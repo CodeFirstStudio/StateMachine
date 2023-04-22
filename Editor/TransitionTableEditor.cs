@@ -104,7 +104,9 @@ namespace PrismSoft.StateMachine.Editor
                     BeginVertical();
                     string label = transitions[0].SerializedTransition.FromState.objectReferenceValue.name;
                     if (i == 0)
+                    {
                         label += " (Initial State)";
+                    }
 
                     headerRect.height = EditorGUIUtility.singleLineHeight;
                     GUILayoutUtility.GetRect(headerRect.width, headerRect.height);
@@ -189,7 +191,9 @@ namespace PrismSoft.StateMachine.Editor
                         Separator();
                     }
                     if (EditorGUI.EndChangeCheck())
+                    {
                         serializedObject.ApplyModifiedProperties();
+                    }
                 }
 
                 EndFoldoutHeaderGroup();
@@ -209,9 +213,13 @@ namespace PrismSoft.StateMachine.Editor
         internal void DisplayStateEditor(Object state)
         {
             if (_cachedStateEditor == null)
+            {
                 _cachedStateEditor = CreateEditor(state, typeof(StateEditor));
+            }
             else
+            {
                 CreateCachedEditor(state, typeof(StateEditor), ref _cachedStateEditor);
+            }
 
             _displayStateEditor = true;
         }
@@ -226,7 +234,9 @@ namespace PrismSoft.StateMachine.Editor
             var toggledState = _toggledIndex > -1 ? _fromStates[_toggledIndex] : null;
 
             if (!up)
+            {
                 index++;
+            }
 
             var transitions = _transitionsByFromStates[index];
             int transitionIndex = transitions[0].SerializedTransition.Index;
@@ -236,7 +246,9 @@ namespace PrismSoft.StateMachine.Editor
             ApplyModifications($"Moved {_fromStates[index].name} State {(up ? "up" : "down")}");
 
             if (toggledState)
+            {
                 _toggledIndex = _fromStates.IndexOf(toggledState);
+            }
         }
 
         /// <summary>
@@ -304,7 +316,9 @@ namespace PrismSoft.StateMachine.Editor
             string fromStateName = serializedTransition.FromState.objectReferenceValue.name;
 
             if (index == 0 && count > 1)
+            {
                 _transitions.MoveArrayElement(stateTransitions[1].SerializedTransition.Index, deleteIndex++);
+            }
 
             _transitions.DeleteArrayElementAtIndex(deleteIndex);
 
@@ -312,7 +326,9 @@ namespace PrismSoft.StateMachine.Editor
                 "to {serializedTransition.ToState.objectReferenceValue.name}");
 
             if (count > 1)
+            {
                 _toggledIndex = stateIndex;
+            }
         }
 
         internal List<SerializedTransition> GetStateTransitions(Object state)
@@ -338,7 +354,9 @@ namespace PrismSoft.StateMachine.Editor
             fromIndex = _fromStates.IndexOf(from.objectReferenceValue);
             toIndex = -1;
             if (fromIndex < 0)
+            {
                 return false;
+            }
 
             toIndex = _transitionsByFromStates[fromIndex].FindIndex(
                 transitionHelper => transitionHelper.SerializedTransition.ToState.objectReferenceValue == to.objectReferenceValue);
@@ -379,7 +397,9 @@ namespace PrismSoft.StateMachine.Editor
             _fromStates = groupedTransitions.Keys.ToList();
             _transitionsByFromStates = new List<List<TransitionDisplayHelper>>();
             foreach (var fromState in _fromStates)
+            {
                 _transitionsByFromStates.Add(groupedTransitions[fromState]);
+            }
         }
 
         private void ApplyModifications(string msg)

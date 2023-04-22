@@ -55,7 +55,9 @@ namespace PrismSoft.StateMachine
             if (!_cachedComponents.TryGetValue(type, out var value))
             {
                 if (base.TryGetComponent<T>(out component))
+                {
                     _cachedComponents.Add(type, component);
+                }
 
                 return component != null;
             }
