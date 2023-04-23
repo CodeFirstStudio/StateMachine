@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -8,12 +9,16 @@ namespace PrismSoft.StateMachine.Editor
 {
     internal class TransitionTableEditorWindow : EditorWindow
     {
+        // Absolute location for package files
         private static readonly string _folderPath = "Packages/com.prismsoft.unity3d-statemachine/Editor";
+        // UI code
         private static readonly string _uxmlPath = $"{_folderPath}/TransitionTableEditorWindow.uxml";
+        // Style code
         private static readonly string _ussPath = $"{_folderPath}/TransitionTableEditorWindow.uss";
+        // Singleton instance of the window
         private static TransitionTableEditorWindow _window;
 
-        private bool _doRefresh;
+        private bool doRefresh;
 
         private UnityEditor.Editor _transitionTableEditor;
 
@@ -62,7 +67,7 @@ namespace PrismSoft.StateMachine.Editor
         {
             if (obj == PlayModeStateChange.EnteredPlayMode)
             {
-                _doRefresh = true;
+                doRefresh = true;
             }
         }
 
@@ -73,15 +78,15 @@ namespace PrismSoft.StateMachine.Editor
         {
             // Calling CreateListView() from here when the window is docked
             // throws a NullReferenceException in UnityEditor.DockArea:OnEnable().
-            if (_doRefresh == false)
+            if (doRefresh == false)
             {
-                _doRefresh = true;
+                doRefresh = true;
             }
         }
 
         private void OnLostFocus()
         {
-            ListView listView = rootVisualElement.Q<ListView>(className: "table-list");
+            ListView listView = rootVisualElement.Q<ListView>(nameof(UIDocumentNames.ListView_TransitionTables));
             if (listView != null)
             {
                 listView.selectionChanged -= OnListSelectionChanged;
@@ -90,45 +95,57 @@ namespace PrismSoft.StateMachine.Editor
 
         private void Update()
         {
-            if (_doRefresh)
+            if (doRefresh)
             {
                 CreateListView();
-                _doRefresh = false;
+                doRefresh = false;
             }
         }
 
         private void CreateListView()
         {
-            var assets = FindAssets();
-            if (assets?.Length > 0)
+            // Get all transition table scriptable objects
+            var transitionTables = FindAllTransitionTableSO();
+            // If we found at least one display list of objects
+            if (transitionTables?.Length > 0)
             {
-                ListView listView = rootVisualElement.Q<ListView>(className: "table-list");
-
-                listView.itemsSource = assets;
-                listView.fixedItemHeight = 16;
-                string labelClass = $"label-{(EditorGUIUtility.isProSkin ? "pro" : "personal")}";
-                listView.makeItem = () =>
+                ListView listView = rootVisualElement.Q<ListView>(nameof(UIDocumentNames.ListView_TransitionTables));
+                if (listView != null)
                 {
-                    var label = new Label();
-                    label.AddToClassList(labelClass);
-                    return label;
-                };
-                listView.bindItem = (element, i) => ((Label)element).text = assets[i].name;
-                listView.selectionType = SelectionType.Single;
+                    listView.itemsSource = transitionTables;
+                    listView.fixedItemHeight = 16;
+                    string labelClass = $"label-{(EditorGUIUtility.isProSkin ? "pro" : "personal")}";
+                    listView.makeItem = () =>
+                    {
+                        var label = new Label();
+                        label.AddToClassList(labelClass);
+                        return label;
+                    };
+                    listView.bindItem = (element, i) => ((Label)element).text = transitionTables[i].name;
+                    listView.selectionType = SelectionType.Single;
 
-                listView.selectionChanged -= OnListSelectionChanged;
-                listView.selectionChanged += OnListSelectionChanged;
+                    listView.selectionChanged -= OnListSelectionChanged;
+                    listView.selectionChanged += OnListSelectionChanged;
 
-                if (_transitionTableEditor && _transitionTableEditor.target)
-                {
-                    listView.selectedIndex = System.Array.IndexOf(assets, _transitionTableEditor.target);
+                    if (_transitionTableEditor && _transitionTableEditor.target)
+                    {
+                        listView.selectedIndex = System.Array.IndexOf(transitionTables, _transitionTableEditor.target);
+                    }
                 }
+                else
+                {
+                    throw new ArgumentNullException($"Unable to find '{nameof(UIDocumentNames.ListView_TransitionTables)}' element within UXML document.");
+                }
+            }
+            else
+            {
+
             }
         }
 
         private void OnListSelectionChanged(IEnumerable<object> enumerable)
         {
-            IMGUIContainer editor = rootVisualElement.Q<IMGUIContainer>(className: "table-editor");
+            IMGUIContainer editor = rootVisualElement.Q<IMGUIContainer>(nameof(UIDocumentNames.Container_TableEditor));
             editor.onGUIHandler = null;
 
             List<object> list = (List<object>)enumerable;
@@ -161,8 +178,8 @@ namespace PrismSoft.StateMachine.Editor
                     return;
                 }
 
-                ListView listView = rootVisualElement.Q<ListView>(className: "table-list");
-                if ((Object)listView.selectedItem != _transitionTableEditor.target)
+                ListView listView = rootVisualElement.Q<ListView>(nameof(UIDocumentNames.ListView_TransitionTables));
+                if ((UnityEngine.Object)listView.selectedItem != _transitionTableEditor.target)
                 {
                     var i = listView.itemsSource.IndexOf(_transitionTableEditor.target);
                     listView.selectedIndex = i;
@@ -177,7 +194,7 @@ namespace PrismSoft.StateMachine.Editor
             };
         }
 
-        private TransitionTableSO[] FindAssets()
+        private TransitionTableSO[] FindAllTransitionTableSO()
         {
             var guids = AssetDatabase.FindAssets($"t:{nameof(TransitionTableSO)}");
             var assets = new TransitionTableSO[guids.Length];
@@ -187,6 +204,15 @@ namespace PrismSoft.StateMachine.Editor
             }
 
             return assets;
+        }
+
+        /// <summary>
+        /// Enum with a 1 to 1 correlation of all named elements in the UXML file.
+        /// </summary>
+        private enum UIDocumentNames // Order does not matter
+        {
+            Container_TableEditor,
+            ListView_TransitionTables
         }
     }
 }

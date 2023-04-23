@@ -71,7 +71,7 @@ namespace PrismSoft.StateMachine.Editor
                     //The description
                     r.x += 180;
                     r.width = rect.width - 50 - 180;
-                    string description = (prop.objectReferenceValue as DescriptionSMActionBaseSO).description;
+                    string description = (prop.objectReferenceValue as BaseSO).GetDescription();
                     GUI.Label(r, description);
                 }
                 else

@@ -5,9 +5,9 @@
   "description": "A custom state machine implementation using scriptable objects for reusability and extensability.",
   "unity": "2022.2",
   "unityRelease": "14f1",
-  "documentationUrl": "https://github.com/PrismsoftStudios/StateMachine/",
-  "changelogUrl": "https://example.com/changelog.html",
-  "licensesUrl": "https://example.com/licensing.html",
+  "documentationUrl": "https://github.com/PrismsoftStudios/StateMachine/blob/master/README.md",
+  "changelogUrl": "https://github.com/PrismsoftStudios/StateMachine/blob/master/CHANGELOG.md",
+  "licensesUrl": "https://github.com/PrismsoftStudios/StateMachine/blob/master/LICENSE",
   "dependencies": {},
   "keywords": [],
   "author": {

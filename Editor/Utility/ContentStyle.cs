@@ -24,7 +24,9 @@ namespace PrismSoft.StateMachine
         internal static void Initialize()
         {
             if (_initialised)
+            {
                 return;
+            }
 
             _initialised = true;
 

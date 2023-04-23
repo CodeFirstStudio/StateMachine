@@ -24,7 +24,9 @@ namespace PrismSoft.StateMachine.ScriptableObjects
             foreach (var fromState in fromStates)
             {
                 if (fromState.Key == null)
+                {
                     throw new ArgumentNullException(nameof(fromState.Key), $"TransitionTable: {name}");
+                }
 
                 var state = fromState.Key.GetState(stateMachine, createdInstances);
                 states.Add(state);
@@ -33,7 +35,9 @@ namespace PrismSoft.StateMachine.ScriptableObjects
                 foreach (var transitionItem in fromState)
                 {
                     if (transitionItem.ToState == null)
+                    {
                         throw new ArgumentNullException(nameof(transitionItem.ToState), $"TransitionTable: {name}, From State: {fromState.Key.name}");
+                    }
 
                     var toState = transitionItem.ToState.GetState(stateMachine, createdInstances);
                     ProcessConditionUsages(stateMachine, transitionItem.Conditions, createdInstances, out var conditions, out var resultGroups);
@@ -57,9 +61,10 @@ namespace PrismSoft.StateMachine.ScriptableObjects
             int count = conditionUsages.Length;
             conditions = new StateCondition[count];
             for (int i = 0; i < count; i++)
+            {
                 conditions[i] = conditionUsages[i].Condition.GetCondition(
                     stateMachine, conditionUsages[i].ExpectedResult == Result.True, createdInstances);
-
+            }
 
             List<int> resultGroupsList = new List<int>();
             for (int i = 0; i < count; i++)

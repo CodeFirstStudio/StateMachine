@@ -6,15 +6,20 @@ namespace PrismSoft.StateMachine.ScriptableObjects
     [CreateAssetMenu(fileName = "New State", menuName = "State Machines/State")]
     public class StateSO : ScriptableObject
     {
-        [SerializeField] private StateActionSO[] _actions = null;
+        [SerializeField] private StateActionSO[] _actions = default;
 
         /// <summary>
         /// Will create a new state or return an existing one inside <paramref name="createdInstances"/>.
         /// </summary>
-        internal State GetState(StateMachine stateMachine, Dictionary<ScriptableObject, object> createdInstances)
+        internal State GetState(
+            StateMachine stateMachine,
+            Dictionary<ScriptableObject, object> createdInstances)
         {
+            // Return existing state
             if (createdInstances.TryGetValue(this, out var obj))
+            {
                 return (State)obj;
+            }
 
             var state = new State();
             createdInstances.Add(this, state);
@@ -27,13 +32,17 @@ namespace PrismSoft.StateMachine.ScriptableObjects
             return state;
         }
 
-        private static StateAction[] GetActions(StateActionSO[] scriptableActions,
-            StateMachine stateMachine, Dictionary<ScriptableObject, object> createdInstances)
+        private static StateAction[] GetActions(
+            StateActionSO[] scriptableActions,
+            StateMachine stateMachine,
+            Dictionary<ScriptableObject, object> createdInstances)
         {
             int count = scriptableActions.Length;
             var actions = new StateAction[count];
             for (int i = 0; i < count; i++)
-                actions[i] = scriptableActions[i].GetAction(stateMachine, createdInstances);
+            {
+                actions[i] = scriptableActions[i].GetAction(stateMachine, ref createdInstances);
+            }
 
             return actions;
         }

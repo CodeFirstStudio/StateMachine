@@ -3,22 +3,27 @@ using UnityEngine;
 
 namespace PrismSoft.StateMachine.ScriptableObjects
 {
-    public abstract class StateActionSO : DescriptionSMActionBaseSO
+    public abstract class StateActionSO : BaseSO
     {
         /// <summary>
         /// Will create a new custom <see cref="StateAction"/> or return an existing one inside <paramref name="createdInstances"/>
         /// </summary>
-        internal StateAction GetAction(StateMachine stateMachine, Dictionary<ScriptableObject, object> createdInstances)
+        internal StateAction GetAction(StateMachine stateMachine, ref Dictionary<ScriptableObject, object> createdInstances)
         {
             if (createdInstances.TryGetValue(this, out var obj))
+            {
                 return (StateAction)obj;
+            }
 
             var action = CreateAction();
-            createdInstances.Add(this, action);
             action._originSO = this;
             action.Awake(stateMachine);
+
+            createdInstances.Add(this, action);
+
             return action;
         }
+
         protected abstract StateAction CreateAction();
     }
 

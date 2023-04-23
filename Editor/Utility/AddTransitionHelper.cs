@@ -13,7 +13,8 @@ namespace PrismSoft.StateMachine.Editor
         private readonly SerializedObject _transition;
         private readonly ReorderableList _list;
         private readonly TransitionTableEditor _editor;
-        private bool _toggle = false;
+
+        private bool toggle = false;
 
         internal AddTransitionHelper(TransitionTableEditor editor)
         {
@@ -33,7 +34,7 @@ namespace PrismSoft.StateMachine.Editor
             float singleLineHeight = EditorGUIUtility.singleLineHeight;
 
             // Display add button only if not already adding a transition
-            if (!_toggle)
+            if (!toggle)
             {
                 position.height = singleLineHeight;
 
@@ -42,7 +43,7 @@ namespace PrismSoft.StateMachine.Editor
 
                 if (GUI.Button(position, "Add Transition"))
                 {
-                    _toggle = true;
+                    toggle = true;
                     SerializedTransition.ClearProperties();
                 }
 
@@ -98,13 +99,13 @@ namespace PrismSoft.StateMachine.Editor
                     else
                     {
                         _editor.AddTransition(SerializedTransition);
-                        _toggle = false;
+                        toggle = false;
                     }
                 }
                 position.x += rect.width / 2;
                 if (GUI.Button(position, "Cancel"))
                 {
-                    _toggle = false;
+                    toggle = false;
                 }
             }
 
