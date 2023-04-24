@@ -1,18 +1,18 @@
 {
-  "name": "com.prismsoft.unity3d-statemachine",
+  "name": "com.codefirststudio.unity3d-statemachine",
   "version": "1.0.2",
-  "displayName": "PrismSoft State Machine",
+  "displayName": "Code First Studio State Machine",
   "description": "A custom state machine implementation using scriptable objects for reusability and extensability.",
   "unity": "2022.2",
   "unityRelease": "14f1",
-  "documentationUrl": "https://github.com/PrismsoftStudios/StateMachine/blob/master/README.md",
-  "changelogUrl": "https://github.com/PrismsoftStudios/StateMachine/blob/master/CHANGELOG.md",
-  "licensesUrl": "https://github.com/PrismsoftStudios/StateMachine/blob/master/LICENSE",
+  "documentationUrl": "https://github.com/CodeFirstStudio/StateMachine/blob/master/README.md",
+  "changelogUrl": "https://github.com/CodeFirstStudio/StateMachine/blob/master/CHANGELOG.md",
+  "licensesUrl": "https://github.com/CodeFirstStudio/StateMachine/blob/master/LICENSE",
   "dependencies": {},
   "keywords": [],
   "author": {
     "name": "Luis Teran",
-    "email": "support@teran.tech",
-    "url": "https://teran.tech/"
+    "email": "support@codefirst.studio",
+    "url": "https://codefirststudio.com/"
   }
 }

@@ -2,7 +2,7 @@
 using System.Text;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine.Debugging
+namespace CFS.StateMachine.Debugging
 {
     /// <summary>
     /// Class specialized in debugging the state transitions, should only be used while in editor mode.

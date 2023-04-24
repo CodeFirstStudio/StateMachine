@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
-using PrismSoft.StateMachine.ScriptableObjects;
+using CFS.StateMachine.ScriptableObjects;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     internal class TransitionTableEditorWindow : EditorWindow
     {
         // Absolute location for package files
-        private static readonly string _folderPath = "Packages/com.prismsoft.unity3d-statemachine/Editor";
+        private static readonly string _folderPath = "Packages/com.codefirststudio.unity3d-statemachine/Editor";
         // UI code
         private static readonly string _uxmlPath = $"{_folderPath}/TransitionTableEditorWindow.uxml";
         // Style code
@@ -22,7 +22,7 @@ namespace PrismSoft.StateMachine.Editor
 
         private UnityEditor.Editor _transitionTableEditor;
 
-        [MenuItem("State Machine Editor", menuItem = "Prismsoft/State Machine Editor")]
+        [MenuItem("State Machine Editor", menuItem = "CodeFirst/State Machine Editor")]
         internal static void Display()
         {
             if (_window == null)

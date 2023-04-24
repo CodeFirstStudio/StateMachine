@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine
+namespace CFS.StateMachine
 {
     public class StateMachine : MonoBehaviour
     {

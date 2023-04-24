@@ -1,6 +1,6 @@
 ﻿using UnityEditor;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     internal readonly struct SerializedTransition
     {

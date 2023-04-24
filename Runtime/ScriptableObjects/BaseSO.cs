@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PrismSoft.StateMachine.ScriptableObjects
+namespace CFS.StateMachine.ScriptableObjects
 {
     /// <summary>
     /// Base class for ScriptableObjects that need a public description field.

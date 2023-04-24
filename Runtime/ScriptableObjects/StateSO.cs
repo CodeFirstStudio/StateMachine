@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine.ScriptableObjects
+namespace CFS.StateMachine.ScriptableObjects
 {
     [CreateAssetMenu(fileName = "New State", menuName = "State Machines/State")]
     public class StateSO : ScriptableObject

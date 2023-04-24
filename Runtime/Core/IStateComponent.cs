@@ -1,4 +1,4 @@
-namespace PrismSoft.StateMachine
+namespace CFS.StateMachine
 {
     interface IStateComponent
     {

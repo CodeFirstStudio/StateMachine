@@ -1,3 +1,3 @@
-# State Machine by PrismSoft
+# State Machine by Code First Studio
 
 

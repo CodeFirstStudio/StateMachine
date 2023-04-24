@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine
+namespace CFS.StateMachine
 {
     internal static class ContentStyle
     {

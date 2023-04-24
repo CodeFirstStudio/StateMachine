@@ -4,11 +4,11 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.ProjectWindowCallback;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     internal class ScriptTemplates
     {
-        private static readonly string _path = "Packages/com.prismsoft.unity3d-statemachine/Editor/Templates";
+        private static readonly string _path = "Packages/com.codefirststudio.unity3d-statemachine/Editor/Templates";
 
         [MenuItem("Assets/Create/State Machines/Action Script", false, 0)]
         public static void CreateActionScript() =>

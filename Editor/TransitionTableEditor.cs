@@ -2,11 +2,11 @@
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using PrismSoft.StateMachine.ScriptableObjects;
+using CFS.StateMachine.ScriptableObjects;
 using static UnityEditor.EditorGUILayout;
 using Object = UnityEngine.Object;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     [CustomEditor(typeof(TransitionTableSO))]
     internal class TransitionTableEditor : UnityEditor.Editor

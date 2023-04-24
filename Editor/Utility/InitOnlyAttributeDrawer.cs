@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     [CustomPropertyDrawer(typeof(InitOnlyAttribute))]
     public class InitOnlyAttributeDrawer : PropertyDrawer

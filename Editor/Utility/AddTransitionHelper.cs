@@ -2,10 +2,10 @@
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
-using PrismSoft.StateMachine.ScriptableObjects;
+using CFS.StateMachine.ScriptableObjects;
 using static UnityEditor.EditorGUI;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     internal class AddTransitionHelper : IDisposable
     {

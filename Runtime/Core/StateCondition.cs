@@ -1,6 +1,6 @@
-using PrismSoft.StateMachine.ScriptableObjects;
+using CFS.StateMachine.ScriptableObjects;
 
-namespace PrismSoft.StateMachine
+namespace CFS.StateMachine
 {
     /// <summary>
     /// Class that represents a conditional statement.

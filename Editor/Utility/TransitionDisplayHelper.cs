@@ -3,7 +3,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using static UnityEditor.EditorGUI;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     internal class TransitionDisplayHelper
     {

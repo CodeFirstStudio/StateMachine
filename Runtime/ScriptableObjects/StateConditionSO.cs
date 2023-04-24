@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine.ScriptableObjects
+namespace CFS.StateMachine.ScriptableObjects
 {
     public abstract class StateConditionSO : ScriptableObject
     {

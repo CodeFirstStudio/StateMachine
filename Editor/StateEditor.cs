@@ -1,9 +1,9 @@
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
-using PrismSoft.StateMachine.ScriptableObjects;
+using CFS.StateMachine.ScriptableObjects;
 
-namespace PrismSoft.StateMachine.Editor
+namespace CFS.StateMachine.Editor
 {
     [CustomEditor(typeof(StateSO))]
     public class StateEditor : UnityEditor.Editor

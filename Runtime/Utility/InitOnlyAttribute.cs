@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PrismSoft.StateMachine
+namespace CFS.StateMachine
 {
     [AttributeUsage(AttributeTargets.Field)]
     public class InitOnlyAttribute : PropertyAttribute { }
