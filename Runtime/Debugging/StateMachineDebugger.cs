@@ -4,12 +4,12 @@ using UnityEngine;
 
 namespace CFS.StateMachine.Debugging
 {
-    /// <summary>
-    /// Class specialized in debugging the state transitions, should only be used while in editor mode.
-    /// </summary>
-    [Serializable]
-    internal class StateMachineDebugger
-    {
+   /// <summary>
+   /// Class specialized in debugging the state transitions, should only be used while in editor mode.
+   /// </summary>
+   [Serializable]
+   internal class StateMachineDebugger
+   {
 #if UNITY_EDITOR
 
 		[SerializeField]
@@ -125,5 +125,5 @@ namespace CFS.StateMachine.Debugging
 		}
 
 #endif
-    }
+   }
 }

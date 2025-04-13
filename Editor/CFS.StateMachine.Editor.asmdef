@@ -2,7 +2,7 @@
     "name": "CFS.StateMachine.Editor",
     "rootNamespace": "",
     "references": [
-        "GUID:784148ec08432ab4a974dd364656dae9"
+        "GUID:20ecb70d859824745befef359d5903a4"
     ],
     "includePlatforms": [
         "Editor"
