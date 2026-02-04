@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements"
-   xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-   <ui:VisualElement class="root-container">
-      <ui:VisualElement class="table-list-container">
-         <ui:Label text="Transition Tables" class="table-list-title" />
-         <ui:ListView name="ListView_TransitionTables" class="table-list" />
-      </ui:VisualElement>
-      <ui:ScrollView class="table-editor-container">
-         <ui:IMGUIContainer name="Container_TableEditor" class="table-editor" />
-      </ui:ScrollView>
-   </ui:VisualElement>
+    xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement class="root-container">
+        <ui:VisualElement class="table-list-container">
+            <ui:Label text="Transition Tables" class="table-list-title" />
+            <ui:ListView name="ListView_TransitionTables" class="table-list" />
+        </ui:VisualElement>
+        <ui:ScrollView class="table-editor-container">
+            <ui:IMGUIContainer name="Container_TableEditor" class="table-editor" />
+        </ui:ScrollView>
+    </ui:VisualElement>
 </ui:UXML>

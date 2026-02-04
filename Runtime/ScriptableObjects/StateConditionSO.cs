@@ -22,9 +22,9 @@ namespace CFS.StateMachine.ScriptableObjects
 
          return new StateCondition(stateMachine, (Condition)obj, expectedResult);
       }
+
       protected abstract Condition CreateCondition();
    }
-
 
    public abstract class StateConditionSO<T> : StateConditionSO where T : Condition, new()
    {
