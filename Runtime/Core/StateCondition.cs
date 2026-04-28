@@ -1,12 +1,10 @@
 using CFS.StateMachine.ScriptableObjects;
 
-namespace CFS.StateMachine
-{
+namespace CFS.StateMachine {
    /// <summary>
    /// Class that represents a conditional statement.
    /// </summary>
-   public abstract class Condition : IStateComponent
-   {
+   public abstract class Condition : IStateComponent {
       private bool _isCached = false;
       private bool _cachedStatement = default;
       internal StateConditionSO _originSO;
@@ -25,10 +23,8 @@ namespace CFS.StateMachine
       /// <summary>
       /// Wrap the <see cref="Statement"/> so it can be cached.
       /// </summary>
-      internal bool GetStatement()
-      {
-         if (!_isCached)
-         {
+      internal bool GetStatement() {
+         if (!_isCached) {
             _isCached = true;
             _cachedStatement = Statement();
          }
@@ -36,8 +32,7 @@ namespace CFS.StateMachine
          return _cachedStatement;
       }
 
-      internal void ClearStatementCache()
-      {
+      internal void ClearStatementCache() {
          _isCached = false;
       }
 
@@ -53,21 +48,18 @@ namespace CFS.StateMachine
    /// <summary>
    /// Struct containing a Condition and its expected result.
    /// </summary>
-   public readonly struct StateCondition
-   {
+   public readonly struct StateCondition {
       internal readonly StateMachine _stateMachine;
       internal readonly Condition _condition;
       internal readonly bool _expectedResult;
 
-      public StateCondition(StateMachine stateMachine, Condition condition, bool expectedResult)
-      {
+      public StateCondition(StateMachine stateMachine, Condition condition, bool expectedResult) {
          _stateMachine = stateMachine;
          _condition = condition;
          _expectedResult = expectedResult;
       }
 
-      public bool IsMet()
-      {
+      public bool IsMet() {
          bool statement = _condition.GetStatement();
          bool isMet = statement == _expectedResult;
 
