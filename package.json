@@ -1,7 +1,7 @@
 {
   "name": "com.codefirststudio.unity3d-statemachine",
-  "version": "1.0.2",
-  "displayName": "Code First Studio State Machine",
+  "version": "1.0.3",
+  "displayName": "CFS State Machine",
   "description": "A custom state machine implementation using scriptable objects for reusability and extensability.",
   "unity": "2022.2",
   "unityRelease": "14f1",
