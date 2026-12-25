@@ -10,7 +10,7 @@ A lightweight, extensible State Machine package for Unity that is designed to in
 - **Transition Table** asset for authoring state graphs in data (no scene-only wiring). 🗺️
 - **Editor Tools**: a `State Machine Editor` window to browse and edit `TransitionTableSO` assets. 🛠️
 - **Runtime Debugging**: editor-only debugger helps inspect transitions and condition evaluations during play. 🐞
-- **Component-friendly**: `StateMachine` MonoBehaviour can Get/Add components safely and cache them for performance. ⚡
+- **Component-friendly**: `StateMachineController` MonoBehaviour can Get/Add components safely and cache them for performance. ⚡
 - **Template scripts** for quickly creating new Action/Condition ScriptableObject classes. ✨
 
 ---
@@ -34,7 +34,7 @@ Supported Unity versions: check the package `package.json` for the declared Unit
 2. Create `State` assets: Assets → Create → State Machines → State.
 3. Create `StateActionSO` and `StateConditionSO` assets using the helper templates: Assets → Create → State Machines → Action Script / Condition Script.
 4. Author transitions in the `TransitionTableSO`, selecting `From` and `To` states and adding `Conditions` with `And/Or` operators.
-5. Add the `StateMachine` MonoBehaviour to a GameObject and assign the `TransitionTableSO` to the component.
+5. Add the `StateMachineController` MonoBehaviour to a GameObject and assign the `TransitionTableSO` to the component.
 6. Enter Play Mode — the machine will initialize the first state and evaluate transitions each frame.
 
 ---
@@ -51,13 +51,16 @@ Supported Unity versions: check the package `package.json` for the declared Unit
 Create a runtime action by adding a ScriptableObject type and a runtime class:
 
 ```csharp
+using CFS.StateMachine;
+using CFS.StateMachine.ScriptableObjects;
+
 // MyMoveActionSO.cs (created with the Action Script template)
 public class MyMoveActionSO : StateActionSO<MyMoveAction> { }
 
 // MyMoveAction.cs
 public class MyMoveAction : StateAction
 {
-    public override void Awake(StateMachine stateMachine)
+    public override void Awake(StateMachineController stateMachine)
     {
         // cache components from the stateMachine, e.g. Rigidbody
         // stateMachine.TryGetComponent<Rigidbody>(out _rigidbody);
@@ -80,13 +83,15 @@ Use `TransitionTableSO` to wire states and conditions. Conditions are grouped us
 
 Key types to know:
 
-- `CFS.StateMachine.StateMachine` — MonoBehaviour. Attach this to a GameObject and assign a `TransitionTableSO`.
+- `CFS.StateMachine.StateMachineController` — MonoBehaviour. Attach this to a GameObject and assign a `TransitionTableSO`.
 - `CFS.StateMachine.ScriptableObjects.TransitionTableSO` — author transitions between `StateSO` assets.
 - `CFS.StateMachine.ScriptableObjects.StateSO` — asset representing a state; contains `StateActionSO` references.
 - `CFS.StateMachine.StateAction` / `StateActionSO` — runtime action and its asset wrapper.
 - `CFS.StateMachine.Condition` / `StateConditionSO` — runtime conditional and its asset wrapper.
 
 For full details, check the classes under `Runtime/Core` and `Runtime/ScriptableObjects`.
+
+If upgrading from a version with `CFS.StateMachine.StateMachine`, rename references and `Awake` override parameters to `StateMachineController`. Check existing scenes and prefabs for missing components and reattach the component and transition table if needed.
 
 ---
 

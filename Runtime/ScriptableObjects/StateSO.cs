@@ -10,7 +10,7 @@ namespace CFS.StateMachine.ScriptableObjects {
       /// Will create a new state or return an existing one inside <paramref name="createdInstances"/>.
       /// </summary>
       internal State GetState(
-          StateMachine stateMachine,
+          StateMachineController stateMachine,
           Dictionary<ScriptableObject, object> createdInstances) {
          // Return existing state
          if (createdInstances.TryGetValue(this, out var obj)) {
@@ -30,7 +30,7 @@ namespace CFS.StateMachine.ScriptableObjects {
 
       private static StateAction[] GetActions(
           StateActionSO[] scriptableActions,
-          StateMachine stateMachine,
+          StateMachineController stateMachine,
           Dictionary<ScriptableObject, object> createdInstances) {
          int count = scriptableActions.Length;
          var actions = new StateAction[count];

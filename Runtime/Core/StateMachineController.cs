@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace CFS.StateMachine {
-   public class StateMachine : MonoBehaviour {
+   public class StateMachineController : MonoBehaviour {
       [Tooltip("Set the initial state of this StateMachine")]
       [SerializeField] private ScriptableObjects.TransitionTableSO _transitionTableSO = default;
 

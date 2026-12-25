@@ -39,8 +39,8 @@ namespace CFS.StateMachine {
       /// <summary>
       /// Awake is called when creating a new instance. Use this method to cache the components needed for the condition.
       /// </summary>
-      /// <param name="stateMachine">The <see cref="StateMachine"/> this instance belongs to.</param>
-      public virtual void Awake(StateMachine stateMachine) { }
+      /// <param name="stateMachine">The <see cref="StateMachineController"/> this instance belongs to.</param>
+      public virtual void Awake(StateMachineController stateMachine) { }
       public virtual void OnStateEnter() { }
       public virtual void OnStateExit() { }
    }
@@ -49,11 +49,11 @@ namespace CFS.StateMachine {
    /// Struct containing a Condition and its expected result.
    /// </summary>
    public readonly struct StateCondition {
-      internal readonly StateMachine _stateMachine;
+      internal readonly StateMachineController _stateMachine;
       internal readonly Condition _condition;
       internal readonly bool _expectedResult;
 
-      public StateCondition(StateMachine stateMachine, Condition condition, bool expectedResult) {
+      public StateCondition(StateMachineController stateMachine, Condition condition, bool expectedResult) {
          _stateMachine = stateMachine;
          _condition = condition;
          _expectedResult = expectedResult;

@@ -12,7 +12,7 @@ namespace CFS.StateMachine.ScriptableObjects
 	{
 		protected new #SCRIPTNAME# OriginSO => (#SCRIPTNAME#)base.OriginSO;
 
-		public override void Awake(StateMachine stateMachine)
+		public override void Awake(global::CFS.StateMachine.StateMachineController stateMachine)
 		{
 		}
 		

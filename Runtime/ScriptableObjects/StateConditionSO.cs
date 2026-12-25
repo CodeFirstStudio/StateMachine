@@ -6,7 +6,7 @@ namespace CFS.StateMachine.ScriptableObjects {
       /// <summary>
       /// Will create a new custom <see cref="Condition"/> or use an existing one inside <paramref name="createdInstances"/>.
       /// </summary>
-      internal StateCondition GetCondition(StateMachine stateMachine, bool expectedResult, Dictionary<ScriptableObject, object> createdInstances) {
+      internal StateCondition GetCondition(StateMachineController stateMachine, bool expectedResult, Dictionary<ScriptableObject, object> createdInstances) {
          if (!createdInstances.TryGetValue(this, out var obj)) {
             var condition = CreateCondition();
             condition._originSO = this;
