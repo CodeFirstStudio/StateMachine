@@ -6,7 +6,7 @@ namespace CFS.StateMachine.ScriptableObjects {
       /// <summary>
       /// Will create a new custom <see cref="StateAction"/> or return an existing one inside <paramref name="createdInstances"/>
       /// </summary>
-      internal StateAction GetAction(StateMachine stateMachine, ref Dictionary<ScriptableObject, object> createdInstances) {
+      internal StateAction GetAction(StateMachineController stateMachine, ref Dictionary<ScriptableObject, object> createdInstances) {
          if (createdInstances.TryGetValue(this, out var obj)) {
             return (StateAction)obj;
          }

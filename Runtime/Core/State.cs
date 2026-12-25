@@ -3,7 +3,7 @@ using CFS.StateMachine.ScriptableObjects;
 namespace CFS.StateMachine {
    public class State {
       internal StateSO _originSO;
-      internal StateMachine _stateMachine;
+      internal StateMachineController _stateMachine;
       internal StateTransition[] _transitions;
       internal StateAction[] _actions;
 
@@ -11,7 +11,7 @@ namespace CFS.StateMachine {
 
       public State(
           StateSO originSO,
-          StateMachine stateMachine,
+          StateMachineController stateMachine,
           StateTransition[] transitions,
           StateAction[] actions) {
          _originSO = originSO;

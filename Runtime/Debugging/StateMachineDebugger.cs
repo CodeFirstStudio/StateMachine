@@ -26,7 +26,7 @@ namespace CFS.StateMachine.Debugging {
       [Tooltip("The current State name [Readonly]")]
       internal string currentState;
 
-      private StateMachine _stateMachine;
+      private StateMachineController _stateMachine;
       private StringBuilder _logBuilder;
       private string _targetState = string.Empty;
 
@@ -36,9 +36,9 @@ namespace CFS.StateMachine.Debugging {
       private const string SHARP_ARROW = "\u27A4";
 
       /// <summary>
-      /// Must be called together with <c>StateMachine.Awake()</c>
+      /// Must be called together with <c>StateMachineController.Awake()</c>
       /// </summary>
-      internal void Awake(StateMachine stateMachine) {
+      internal void Awake(StateMachineController stateMachine) {
          _stateMachine = stateMachine;
          _logBuilder = new StringBuilder();
 

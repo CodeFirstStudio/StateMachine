@@ -11,7 +11,7 @@ namespace CFS.StateMachine.ScriptableObjects {
       /// <summary>
       /// Will get the initial state and instantiate all subsequent states, transitions, actions and conditions.
       /// </summary>
-      internal State GetInitialState(StateMachine stateMachine) {
+      internal State GetInitialState(StateMachineController stateMachine) {
          var states = new List<State>();
          var transitions = new List<StateTransition>();
          var createdInstances = new Dictionary<ScriptableObject, object>();
@@ -45,7 +45,7 @@ namespace CFS.StateMachine.ScriptableObjects {
       }
 
       private static void ProcessConditionUsages(
-          StateMachine stateMachine,
+          StateMachineController stateMachine,
           ConditionUsage[] conditionUsages,
           Dictionary<ScriptableObject, object> createdInstances,
           out StateCondition[] conditions,
